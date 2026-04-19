@@ -71,7 +71,7 @@ with connect(ws_url) as ws:
         username = user['username']
         content = message['message']
         
-        print(f"{username} said {content}")
+        print(f"{username} said '{content}'")
         asyncio.run_coroutine_threadsafe(
             send_notification(username, content),
             notification_loop,
