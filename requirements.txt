@@ -1,0 +1,3 @@
+desktop-notifier
+python-dotenv
+websockets
