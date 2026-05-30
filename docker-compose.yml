@@ -1,0 +1,13 @@
+services:
+  hctv-chat-notifications:
+    build: .
+    container_name: hctv-chat-notifications
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Forward the host's D-Bus session so desktop notifications appear on the host
+      - DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${UID:-1000}/bus
+    volumes:
+      - /run/user/${UID:-1000}/bus:/run/user/${UID:-1000}/bus
+    user: "${UID:-1000}:${GID:-1000}"
